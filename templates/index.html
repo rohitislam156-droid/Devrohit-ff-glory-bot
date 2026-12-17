@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROHIT GLORY</title>
+<link rel="icon" href="/static/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== THEME: change colors, name and images here ===== */
+:root{
+  --bg:#0b0a07; --panel:#15130d; --line:#2e2813; --text:#f3ecd8; --muted:#9d957c;
+  --gold1:#f7dc8a; --gold2:#d4a63c; --gold3:#8c6a1c; --ok:#5fd38a; --bad:#ff6b6b;
+  --logo:url('/static/logo.svg');            /* LOGO: replace static/logo.svg or edit this path */
+  --thumb:url('/static/thumbnail.jpg');      /* THUMBNAIL: add static/thumbnail.jpg (optional) */
+}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 500px at 50% -10%,#2a2209 0,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+h1,h2,.num{font-family:Rajdhani,sans-serif}
+.wrap{max-width:460px;margin:0 auto;padding:18px 16px 90px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;background:var(--logo) center/contain no-repeat}
+.brand h1{font-size:22px;letter-spacing:.06em;background:linear-gradient(90deg,var(--gold1),var(--gold2));-webkit-background-clip:text;color:transparent}
+.brand small{color:var(--muted);display:block;margin-top:-4px}
+.card{background:linear-gradient(180deg,#1a170f,var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;position:relative;overflow:hidden}
+.card.glow::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(247,220,138,.12) 50%,transparent 60%);transform:translateX(-100%);animation:sheen 3.2s ease-in-out infinite}
+@keyframes sheen{to{transform:translateX(100%)}}
+input{width:100%;background:#0e0c08;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px 14px;font:inherit;margin-top:10px}
+input:focus{outline:2px solid var(--gold2);outline-offset:1px}
+button{width:100%;margin-top:12px;border:0;border-radius:10px;padding:13px;font:600 16px Rajdhani,sans-serif;letter-spacing:.05em;color:#1b1405;cursor:pointer;background:linear-gradient(180deg,var(--gold1),var(--gold2));transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.08)} button:active{transform:scale(.98)}
+button.ghost{background:transparent;color:var(--gold1);border:1px solid var(--line);width:auto;padding:6px 12px;margin:0;font-size:14px}
+.err{color:var(--bad);margin-top:10px;min-height:20px}
+.hide{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center}
+.hero{display:flex;gap:14px;align-items:center}
+.thumb{position:relative;width:84px;height:84px;border-radius:18px;overflow:hidden;flex:none;isolation:isolate;box-shadow:0 0 22px #d4a63c44;animation:glowp 3s ease-in-out infinite}
+.thumb::before{content:"";position:absolute;inset:-50%;background:conic-gradient(#8c6a1c,#f7dc8a,#ff9d3c,#d4a63c,#fff1b8,#8c6a1c);animation:r 4s linear infinite;z-index:-2}
+.thumb::after{content:"";position:absolute;inset:3px;border-radius:15px;background:var(--thumb) center/cover,var(--logo) center/55% no-repeat,radial-gradient(circle at 30% 20%,#43340e,#0e0c08);z-index:-1}
+.thumb i{position:absolute;inset:3px;border-radius:15px;background:linear-gradient(115deg,transparent 35%,rgba(255,236,170,.4) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 2.8s ease-in-out infinite}
+@keyframes glowp{50%{box-shadow:0 0 34px #f7dc8a66}}
+.hero h2{font-size:26px;line-height:1.1}
+.tag{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;border:1px solid var(--gold3);color:var(--gold1);font-size:13px}
+.ringrow{display:flex;align-items:center;gap:18px;margin-top:18px}
+.ring{position:relative;width:128px;height:128px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .num{font-size:38px;font-weight:700;line-height:1;color:var(--gold1)}
+.ring small{color:var(--muted)}
+.stats{display:grid;gap:10px;flex:1}
+.stat span{color:var(--muted);font-size:13px}
+.stat b{display:block;font:700 22px Rajdhani,sans-serif}
+.bar{height:12px;border-radius:99px;background:#0e0c08;border:1px solid var(--line);margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold3),var(--gold2),var(--gold1));background-size:200% 100%;animation:flow 2s linear infinite;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+@keyframes flow{to{background-position:-200% 0}}
+.need{margin-top:10px;display:flex;justify-content:space-between;color:var(--muted)}
+.need b{color:var(--gold1)}
+.demo{margin-top:12px;font-size:12px;color:var(--muted)}
+.hist button{display:flex;justify-content:space-between;background:#0e0c08;color:var(--text);border:1px solid var(--line);font:500 14px Inter;padding:10px 12px;margin-top:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;background:#0d0b07ee;border-top:1px solid var(--line);padding:8px}
+nav a{flex:1;max-width:110px;text-align:center;padding:8px;border-radius:10px;color:var(--muted);cursor:pointer;font-size:13px}
+nav a.on{color:var(--gold1);background:#1d190d}
+.spin{width:18px;height:18px;border:3px solid #0003;border-top-color:#1b1405;border-radius:50%;display:inline-block;animation:r .7s linear infinite;vertical-align:middle}
+@keyframes r{to{transform:rotate(360deg)}}
+.pop{animation:pop .5s cubic-bezier(.2,1.2,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+
+<header class="brand"><div class="logo"></div><div><h1>ROHIT GLORY</h1><small>Guild info dashboard</small></div></header>
+
+<section id="login" class="card glow">
+  <h2>Sign in</h2>
+  <input id="u" placeholder="Username" autocomplete="username">
+  <input id="p" type="password" placeholder="Password" autocomplete="current-password">
+  <button id="loginBtn">Sign in</button>
+  <div class="err" id="loginErr"></div>
+</section>
+
+<main id="app" class="hide">
+  <section id="home">
+    <div class="card">
+      <div class="top"><h2>Find a guild</h2><button class="ghost" id="out">Sign out</button></div>
+      <input id="uid" inputmode="numeric" placeholder="Guild UID, e.g. 3083975566">
+      <button id="go">Check guild</button>
+      <div class="err" id="err"></div>
+    </div>
+    <div id="result"></div>
+  </section>
+  <section id="history" class="hide"><div class="card hist"><h2>Recent searches</h2><div id="hlist"></div></div></section>
+  <section id="account" class="hide"><div class="card"><h2>Account</h2><p style="color:var(--muted);margin-top:8px">Signed in. Developer: Rohit.</p></div></section>
+</main>
+</div>
+
+<nav id="nav" class="hide"><a data-t="home" class="on">Home</a><a data-t="history">History</a><a data-t="account">Account</a></nav>
+
+<script>
+const $=s=>document.querySelector(s);
+const api=(u,o)=>fetch(u,o).then(async r=>({ok:r.ok,d:await r.json()}));
+const fmt=n=>Number(n).toLocaleString();
+let hist=[];try{hist=JSON.parse(localStorage.getItem('rg_hist')||'[]')}catch(e){}
+
+function show(on){$('#login').classList.toggle('hide',on);$('#app').classList.toggle('hide',!on);$('#nav').classList.toggle('hide',!on)}
+api('/api/me').then(r=>show(r.d.ok));
+
+$('#loginBtn').onclick=async()=>{
+  $('#loginErr').textContent='';
+  const r=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('#u').value.trim(),password:$('#p').value})});
+  r.ok?show(true):$('#loginErr').textContent=r.d.error||'Sign in failed.';
+};
+$('#p').onkeydown=e=>e.key==='Enter'&&$('#loginBtn').click();
+$('#out').onclick=async()=>{await api('/api/logout',{method:'POST'});show(false)};
+
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{
+  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x===a));
+  ['home','history','account'].forEach(t=>$('#'+t).classList.toggle('hide',t!==a.dataset.t));
+  if(a.dataset.t==='history')renderHist();
+});
+
+function countUp(el,to,ms=1200){const t0=performance.now();(function f(t){const k=Math.min((t-t0)/ms,1);el.textContent=fmt(Math.round(to*(1-Math.pow(1-k,3))));k<1&&requestAnimationFrame(f)})(t0)}
+
+async function lookup(uid){
+  $('#err').textContent='';$('#result').innerHTML='';
+  const b=$('#go');b.innerHTML='<span class="spin"></span>';b.disabled=true;
+  const r=await api('/api/guild/'+encodeURIComponent(uid));
+  b.textContent='Check guild';b.disabled=false;
+  if(!r.ok){$('#err').textContent=r.d.error||'Something went wrong.';return}
+  draw(r.d);
+  hist=[{uid:r.d.uid,name:r.d.name},...hist.filter(h=>h.uid!==r.d.uid)].slice(0,15);
+  try{localStorage.setItem('rg_hist',JSON.stringify(hist))}catch(e){}
+}
+$('#go').onclick=()=>lookup($('#uid').value.trim());
+$('#uid').onkeydown=e=>e.key==='Enter'&&$('#go').click();
+
+function draw(g){
+  const pct=Math.min(g.xp/g.xp_needed*100,100),C=2*Math.PI*54;
+  $('#result').innerHTML=`<div class="card glow pop">
+   <div class="hero"><div class="thumb"><i></i></div><div><h2>${g.name.replace(/</g,'&lt;')}</h2><span class="tag">UID ${g.uid} · ${g.region}</span></div></div>
+   <div class="ringrow">
+    <div class="ring"><svg width="128" height="128"><circle cx="64" cy="64" r="54" fill="none" stroke="#0e0c08" stroke-width="10"/>
+     <circle id="arc" cx="64" cy="64" r="54" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/>
+     <defs><linearGradient id="gg"><stop offset="0" stop-color="#8c6a1c"/><stop offset="1" stop-color="#f7dc8a"/></linearGradient></defs></svg>
+     <div class="c"><div class="num">${g.level}</div><small>Level</small></div></div>
+    <div class="stats">
+     <div class="stat"><span>Current XP</span><b id="cx">0</b></div>
+     <div class="stat"><span>XP to give for next level</span><b id="lx" style="color:var(--gold1)">0</b></div>
+     <div class="stat"><span>Members</span><b>${g.members}</b></div></div></div>
+   <div class="bar"><i id="fill"></i></div>
+   <div class="need"><span>${fmt(g.xp)} / ${fmt(g.xp_needed)} XP</span><b>${pct.toFixed(1)}%</b></div>
+   <div class="need"><span>Weekly glory</span><b id="wg">0</b></div>
+   ${g.demo?'<p class="demo">Demo data. Set GUILD_API_URL to show real guild data.</p>':''}
+  </div>`;
+  requestAnimationFrame(()=>{$('#arc').style.strokeDashoffset=C*(1-pct/100);$('#fill').style.width=pct+'%';
+   countUp($('#cx'),g.xp);countUp($('#lx'),g.xp_left);countUp($('#wg'),g.weekly_glory)});
+}
+function renderHist(){
+  $('#hlist').innerHTML=hist.length?hist.map(h=>`<button data-u="${h.uid}"><span>${h.name.replace(/</g,'&lt;')}</span><span>${h.uid}</span></button>`).join(''):'<p style="color:var(--muted);margin-top:8px">No searches yet. Check a guild on Home.</p>';
+  document.querySelectorAll('#hlist button').forEach(b=>b.onclick=()=>{$('#uid').value=b.dataset.u;document.querySelector('nav a[data-t=home]').click();lookup(b.dataset.u)});
+}
+</script></body></html>
